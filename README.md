@@ -123,9 +123,17 @@ An APK you build is signed with a different key from the official releases, so u
 the official app before installing your own build (Android refuses signature changes on
 upgrade).
 
+## Contributing
+
+Contributions are welcome! Read [CONTRIBUTING.md](CONTRIBUTING.md) to get set up, then pick an
+issue labelled [`good first issue`](https://github.com/svimran46/CacheCleaner/labels/good%20first%20issue)
+or [`help wanted`](https://github.com/svimran46/CacheCleaner/labels/help%20wanted). Questions and ideas go in
+[Discussions](https://github.com/svimran46/CacheCleaner/discussions). Please follow the
+[Code of Conduct](CODE_OF_CONDUCT.md); report security issues privately (see [SECURITY.md](SECURITY.md)).
+
 ## License
 
-GPL-3.0-or-later — see [LICENSE](LICENSE). Uses
+Copyright (C) 2026 The Cache Cleaner authors. GPL-3.0-or-later — see [LICENSE](LICENSE). Uses
 [Shizuku API](https://github.com/RikkaApps/Shizuku-API) (Apache-2.0),
 [libadb-android](https://github.com/MuntashirAkon/libadb-android) (GPL-3.0-or-later / Apache-2.0),
 [sun-security-android](https://github.com/MuntashirAkon/sun-security-android) (GPL-2.0 with
