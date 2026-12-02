@@ -1,0 +1,76 @@
+plugins {
+    id 'com.android.application'
+}
+
+def keystoreProps = null
+def keystoreFile = rootProject.file('keystore.properties')
+if (keystoreFile.exists()) {
+    keystoreProps = new Properties()
+    keystoreFile.withInputStream { keystoreProps.load(it) }
+}
+
+android {
+    namespace 'app.cachecleaner'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "app.cachecleaner"
+        minSdk 24
+        targetSdk 34
+        versionCode 3
+        versionName "1.2"
+        resConfigs "en"
+    }
+
+    signingConfigs {
+        release {
+            // Real key from the git-ignored keystore.properties (see keystore.properties.example).
+            if (keystoreProps) {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+            debuggable true
+        }
+        release {
+            minifyEnabled false
+            debuggable false
+            // Without keystore.properties, falls back to the debug key (local testing only).
+            signingConfig keystoreProps ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    packagingOptions {
+        resources {
+            excludes += ['META-INF/*.kotlin_module']
+        }
+    }
+}
+
+dependencies {
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+
+    // In-app ADB client: pairs with this device's own adbd once, then runs shell commands
+    // with no PC, no root and no Shizuku.
+    implementation 'com.github.MuntashirAkon:libadb-android:3.1.1'
+    implementation 'com.github.MuntashirAkon:sun-security-android:1.1'
+    implementation 'org.conscrypt:conscrypt-android:2.5.3'
+}
